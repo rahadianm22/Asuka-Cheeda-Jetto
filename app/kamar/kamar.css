@@ -10,7 +10,7 @@
   background: var(--bg); color: var(--fg); font-family: var(--display);
 }
 .kamar-page, .kamar-page * { box-sizing: border-box; }
-.kamar-page .stage { position: fixed; inset: 0; touch-action: none; cursor: grab; background: #0e0915; }
+.kamar-page .stage { position: fixed; inset: 0; touch-action: none; cursor: grab; }
 .kamar-page .stage:active { cursor: grabbing; }
 .kamar-page canvas { display: block; width: 100%; height: 100%; }
 .kamar-page .shade {

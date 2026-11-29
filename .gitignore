@@ -11,3 +11,7 @@ yarn-debug.log*
 yarn-error.log*
 .vercel
 next-env.d.ts
+
+# Blender sources (large); only the exported .glb in public/models is shipped
+ref/blender/
+ref/*.glb

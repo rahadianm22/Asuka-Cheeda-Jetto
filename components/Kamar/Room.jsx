@@ -87,7 +87,7 @@ export default function Room() {
   useEffect(() => {
     let cancelled = false;
     // Three.js touches the DOM, so load it only on the client.
-    import('@/lib/room').then(({ createRoom }) => {
+    import('@/lib/room-glb').then(({ createRoom }) => {
       if (cancelled) return;
       roomRef.current = createRoom({
         stage: stageRef.current,
@@ -96,7 +96,7 @@ export default function Room() {
         lbImg: lbImgRef.current,
         btnWave: waveRef.current,
       });
-      setReady(true);
+      roomRef.current.onReady(() => !cancelled && setReady(true));
     });
     return () => {
       cancelled = true;
@@ -107,6 +107,7 @@ export default function Room() {
 
   return (
     <div className="kamar-page">
+      <div className="pawlayer" aria-hidden="true" />
       <motion.div
         className="stage"
         ref={stageRef}
