@@ -6,9 +6,7 @@ import { useLang } from './LanguageProvider';
 import { isAnniversary } from '@/lib/anniversary';
 import { confetti } from '@/lib/confetti';
 
-const SEEN_KEY = 'jetto-anniv-seen';
-
-// Anniversary surprise: opens once a day while the celebration is on (always with ?anniv=1).
+// Anniversary surprise: opens on every page load while the celebration is on (always with ?anniv=1).
 export default function AnniversaryPopup() {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
@@ -16,12 +14,6 @@ export default function AnniversaryPopup() {
 
   useEffect(() => {
     if (!isAnniversary()) return;
-    const forced = new URLSearchParams(window.location.search).get('anniv') === '1';
-    const today = new Date().toDateString();
-    try {
-      if (!forced && window.localStorage.getItem(SEEN_KEY) === today) return;
-      window.localStorage.setItem(SEEN_KEY, today);
-    } catch {}
     const id = setTimeout(() => { setOpen(true); confetti({ count: 140 }); }, 900);
     return () => clearTimeout(id);
   }, []);
