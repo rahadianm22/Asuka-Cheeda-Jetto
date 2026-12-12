@@ -103,3 +103,14 @@
 @media (prefers-reduced-motion: reduce) {
   .kamar-page .bubble, .kamar-page .drawer, .kamar-page .lightbox { transition: none; }
 }
+
+/* first-anniversary ribbon, centred under the title row */
+.kamar-page .anv-ribbon {
+  position: absolute; z-index: 5; left: 0; right: 0; margin: 0 auto; top: 18px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: max-content; max-width: 94vw; padding: 10px 26px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; cursor: pointer;
+  background: linear-gradient(90deg, #c1a1cf, #ff8fb1, #f6c66b); border: 0; color: #191221; box-shadow: 0 6px 24px rgba(0, 0, 0, .35);
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+}
+.kamar-page .anv-ribbon:hover { color: #191221; filter: brightness(1.08); }
+.kamar-page .anv-ribbon small { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; font-weight: 600; }
+@media (max-width: 700px) { .kamar-page .anv-ribbon { top: auto; bottom: 190px; font-size: 12px; padding: 8px 22px; } }

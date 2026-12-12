@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import MusicToggle from '@/components/MusicToggle';
+import { isAnniversary } from '@/lib/anniversary';
+import { confetti } from '@/lib/confetti';
 
 // Jetto's setup, grouped by section, shown in the "Spek PC" drawer. A null value shows as a dash:
 // fill these in as she shares the rest of her gear.
@@ -67,6 +69,9 @@ export default function Room() {
   const [playing, setPlaying] = useState(false);
   // the room loads three.js on demand, so its entrance waits until the scene actually exists
   const [ready, setReady] = useState(false);
+  const [party, setParty] = useState(false);
+  useEffect(() => { setParty(isAnniversary()); }, []);
+  useEffect(() => { if (ready && party) confetti({ count: 120 }); }, [ready, party]);
 
   const togglePlay = () => {
     const next = !playing;
@@ -118,6 +123,11 @@ export default function Room() {
         <div className="bubble" ref={bubbleRef}>Awoo Suakatachi</div>
       </motion.div>
       <div className="shade" />
+      {party && (
+        <motion.button type="button" className="anv-ribbon" {...rise(1.1)} onClick={(e) => confetti({ x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight, count: 90 })}>
+          ★ Selamat 1 Tahun, Jetto! ★ <small>12.12 · #OneYearJettogether</small>
+        </motion.button>
+      )}
 
       <div className="top">
         <div>

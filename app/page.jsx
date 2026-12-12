@@ -15,6 +15,7 @@ import Footer from '@/components/Footer';
 import PawBurst from '@/components/PawBurst';
 import PawCursor from '@/components/PawCursor';
 import BackToTop from '@/components/BackToTop';
+import AnniversaryPopup from '@/components/AnniversaryPopup';
 import { getLiveChannelStats, getChannelVideos } from '@/lib/youtube';
 
 export default async function Home() {
@@ -49,6 +50,7 @@ export default async function Home() {
         <Footer />
       </div>
       <BackToTop />
+      <AnniversaryPopup />
     </>
   );
 }

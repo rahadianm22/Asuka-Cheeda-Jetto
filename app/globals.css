@@ -1045,3 +1045,35 @@ html:not(.hydrated) .mark-line path { stroke-dasharray: none; stroke-dashoffset:
   .merch-banner img, .merch-banner-cta, .merch-banner-pill { transition: none; }
   .merch-banner:hover img, .merch-banner:focus-visible img { transform: none; }
 }
+
+/* ---------- first-anniversary popup ---------- */
+.anv-overlay {
+  position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 16px;
+  background: rgba(8, 5, 14, 0.82); animation: gcf-fade .25s ease;
+}
+.anv-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); width: min(900px, 100%); max-height: 92vh;
+  background: var(--chassis-2); border: 1px solid var(--lav); box-shadow: 0 0 60px rgba(193, 161, 207, 0.28); overflow: hidden;
+  animation: gcf-pop .35s cubic-bezier(.2, .8, .2, 1);
+}
+.anv-art { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+.anv-body { padding: 36px 32px; display: flex; flex-direction: column; justify-content: center; gap: 14px; overflow-y: auto; }
+.anv-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; color: var(--lav); }
+.anv-body h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 800; color: var(--paper); }
+.anv-body p { color: var(--paper-2); line-height: 1.6; font-size: 15px; }
+.anv-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.anv-primary, .anv-ghost {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer;
+  padding: 13px 18px; border: 1px solid var(--lav); border-radius: var(--r); transition: background .15s, color .15s;
+}
+.anv-primary { background: var(--lav); color: var(--ink); font-weight: 700; }
+.anv-primary:hover { background: var(--lav-hi); }
+.anv-ghost { background: transparent; color: var(--lav-hi); }
+.anv-ghost:hover { background: rgba(193, 161, 207, 0.15); }
+.anv-primary:focus-visible, .anv-ghost:focus-visible { outline: 2px solid var(--lav-hi); outline-offset: 2px; }
+@media (max-width: 700px) {
+  .anv-card { grid-template-columns: 1fr; max-height: 94vh; overflow-y: auto; }
+  .anv-art { height: auto; max-height: 46vh; object-position: top; }
+  .anv-body { padding: 22px 20px 26px; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .anv-overlay, .anv-card { animation: none; } }
